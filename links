@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volis Games — Play on Google Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+      color: #2d264b;
+      background: linear-gradient(135deg, #ffd6e8 0%, #e7d8ff 35%, #cde8ff 70%, #d4f8e8 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 14s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Cute floating background blobs & clouds */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.65;
+      animation: floatBlob 10s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 280px;
+      height: 280px;
+      background: #ff9ecd;
+      top: -60px;
+      left: -60px;
+    }
+
+    .blob-2 {
+      width: 300px;
+      height: 300px;
+      background: #9ad8ff;
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -3s;
+    }
+
+    .blob-3 {
+      width: 220px;
+      height: 220px;
+      background: #ffe699;
+      top: 45%;
+      left: 60%;
+      animation-delay: -6s;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.75;
+      animation: twinkle 3.5s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .s1 { top: 10%; left: 14%; animation-delay: 0s; }
+    .s2 { top: 18%; right: 16%; animation-delay: 1s; font-size: 16px; }
+    .s3 { bottom: 16%; left: 18%; animation-delay: 1.8s; font-size: 18px; }
+    .s4 { bottom: 12%; right: 14%; animation-delay: 0.7s; }
+
+    @keyframes floatBlob {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(25px, -25px) scale(1.08); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.45; }
+      50% { transform: scale(1.2) rotate(12deg); opacity: 0.95; }
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    /* Studio Header */
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b4ce6;
+      box-shadow: 0 6px 18px rgba(107, 76, 230, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .avatar-ring {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #ff7eb3, #8b5cf6, #38bdf8);
+      padding: 4px;
+      box-shadow: 0 12px 26px rgba(139, 92, 246, 0.25);
+      animation: gentleBounce 4s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #251d47;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: #5b5280;
+      margin-bottom: 26px;
+    }
+
+    /* Game Cards */
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 18px;
+      text-align: left;
+      box-shadow: 0 14px 32px rgba(74, 53, 138, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(74, 53, 138, 0.16);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .game-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-word {
+      background: linear-gradient(135deg, #60a5fa, #34d399);
+    }
+
+    .icon-math {
+      background: linear-gradient(135deg, #fbbf24, #fb7185);
+    }
+
+    .game-info {
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .tag-word {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .tag-math {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .game-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #251d47;
+      line-height: 1.2;
+    }
+
+    .game-desc {
+      font-size: 12.5px;
+      color: #645c8a;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* Tactile 3D Play Buttons */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 16px;
+      color: #ffffff;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-word {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 4px 0 #047857, 0 10px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-word:active {
+      box-shadow: 0 1px 0 #047857;
+    }
+
+    .btn-math {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      box-shadow: 0 4px 0 #6d28d9, 0 10px 20px rgba(236, 72, 153, 0.28);
+    }
+
+    .btn-math:active {
+      box-shadow: 0 1px 0 #6d28d9;
+    }
+
+    .play-triangle {
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b6294;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="sparkle s1">✨</div>
+    <div class="sparkle s2">☁️</div>
+    <div class="sparkle s3">⭐</div>
+    <div class="sparkle s4">🌸</div>
+  </div>
+
+  <main class="container">
+    <div class="studio-badge">🎮 Indie Puzzle Studio</div>
+
+    <div class="avatar-ring">
+      <div class="avatar-inner">🧩</div>
+    </div>
+
+    <h1>Volis Games</h1>
+    <p class="subtitle">Cozy &amp; clever offline puzzles for Android ✨</p>
+
+    <!-- Game 1: Word Search -->
+    <div class="card">
+      <div class="card-top">
+        <div class="game-icon icon-word">🌊</div>
+        <div class="game-info">
+          <span class="tag tag-word">Word &amp; Story</span>
+          <div class="game-title">Word Search: Scenic Journey</div>
+          <div class="game-desc">Find hidden words &amp; unlock illustrated comic chapters</div>
+        </div>
+      </div>
+      <a class="btn btn-word" href="intent://details?id=com.aistudio.wordsearchexplorer.gqtmxc#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.aistudio.wordsearchexplorer.gqtmxc;end">
+        <span class="play-triangle">▶</span> Install Free on Google Play
+      </a>
+    </div>
+
+    <!-- Game 2: Num Tile -->
+    <div class="card">
+      <div class="card-top">
+        <div class="game-icon icon-math">🔢</div>
+        <div class="game-info">
+          <span class="tag tag-math">Brain &amp; Logic</span>
+          <div class="game-title">Num Tile: Math Cross</div>
+          <div class="game-desc">Relaxing number crosswords to sharpen your mind</div>
+        </div>
+      </div>
+      <a class="btn btn-math" href="intent://details?id=com.volis.numtile.mathcross#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.volis.numtile.mathcross;end">
+        <span class="play-triangle">▶</span> Install Free on Google Play
+      </a>
+    </div>
+
+    <div class="footer">Made with 💜 by Volis Games</div>
+  </main>
+</body>
+</html>
