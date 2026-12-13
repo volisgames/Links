@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1E3A5F" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Volis Games — Cozy &amp; Clever Offline Puzzles for Android</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,59 +12,45 @@
       --sky-top: #1E3A5F;
       --sky-mid: #4A8B9C;
       --sky-low: #F8C97F;
-      --sky-glow: #F59E0B;
+      --sun-glow: #F59E0B;
       --ridge-far: #3B6E7C;
       --ridge-mid: #275856;
       --ridge-near: #173F3F;
       --water-top: #178577;
       --water-bot: #0D3B46;
-      --card-bg: rgba(253, 251, 247, 0.90);
-      --card-border: rgba(255, 255, 255, 0.72);
-      --text-main: #1E3A5F;
-      --text-sub: #475569;
-      --emerald: #10B981;
-      --emerald-dark: #059669;
-      --amber: #F59E0B;
-      --amber-dark: #D97706;
-      --tile-bg: #FDFBF7;
-      --tile-border: #E6DFD3;
-      --sun-y: 34%;
-      --star-opacity: 0.18;
-      --palm-opacity: 0;
-      --pine-opacity: 1;
+      --palm-show: 0;
+      --pine-show: 1;
+      --star-show: 0.2;
     }
 
     body[data-theme="lagoon"] {
-      --sky-top: #0EA5E9;
+      --sky-top: #0284C7;
       --sky-mid: #38BDF8;
       --sky-low: #BAE6FD;
-      --sky-glow: #FDE68A;
+      --sun-glow: #FDE68A;
       --ridge-far: #2DD4BF;
       --ridge-mid: #14B8A6;
       --ridge-near: #0F766E;
       --water-top: #06B6D4;
       --water-bot: #0369A1;
-      --sun-y: 24%;
-      --star-opacity: 0;
-      --palm-opacity: 1;
-      --pine-opacity: 0;
+      --palm-show: 1;
+      --pine-show: 0;
+      --star-show: 0;
     }
 
     body[data-theme="twilight"] {
       --sky-top: #0F172A;
       --sky-mid: #1E3A5F;
       --sky-low: #3B6978;
-      --sky-glow: #93C5FD;
+      --sun-glow: #93C5FD;
       --ridge-far: #1E293B;
       --ridge-mid: #162B3A;
       --ridge-near: #0B1926;
       --water-top: #114B5F;
       --water-bot: #071E26;
-      --card-bg: rgba(253, 251, 247, 0.94);
-      --sun-y: 22%;
-      --star-opacity: 0.92;
-      --palm-opacity: 0;
-      --pine-opacity: 1;
+      --palm-show: 0;
+      --pine-show: 1;
+      --star-show: 0.9;
     }
 
     * {
@@ -75,49 +60,54 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      min-height: 100%;
+    body {
+      min-height: 100vh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-main);
+      color: #1E3A5F;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 76%, var(--water-bot) 100%);
       overflow-x: hidden;
-      background: var(--sky-top);
+      position: relative;
     }
 
-    /* Full-Viewport Multi-Layered Animated Scenic Background */
-    .scenic-stage {
+    /* Background Scenic Stage (Strictly behind content) */
+    .scenic-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
-      overflow: hidden;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 44%, var(--sky-low) 78%, var(--water-bot) 100%);
-      transition: background 0.9s ease;
       pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 76%, var(--water-bot) 100%);
+      transition: background 0.8s ease;
     }
 
-    .sun-halo {
+    .sun-orb {
       position: absolute;
-      left: 50%;
-      top: var(--sun-y);
-      width: 340px;
-      height: 340px;
-      transform: translate(-50%, -50%);
+      top: 14%;
+      right: 12%;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 251, 235, 0.95) 0%, var(--sky-glow) 28%, rgba(245, 158, 11, 0) 70%);
-      opacity: 0.72;
-      animation: pulseSun 7s ease-in-out infinite;
-      transition: top 0.9s ease, background 0.9s ease;
+      background: radial-gradient(circle, #FFFBEB 25%, var(--sun-glow) 68%, transparent 72%);
+      box-shadow: 0 0 60px 20px var(--sun-glow);
+      animation: sunPulse 6s ease-in-out infinite alternate;
     }
 
-    @keyframes pulseSun {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.68; }
-      50% { transform: translate(-50%, -50%) scale(1.09); opacity: 0.85; }
+    @keyframes sunPulse {
+      from { transform: scale(0.95); opacity: 0.82; }
+      to { transform: scale(1.08); opacity: 1; }
     }
 
-    .stars-layer {
+    .stars {
       position: absolute;
-      inset: 0 0 45% 0;
-      opacity: var(--star-opacity);
-      transition: opacity 0.9s ease;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      opacity: var(--star-show);
+      transition: opacity 0.8s ease;
     }
 
     .star {
@@ -126,26 +116,19 @@
       height: 3px;
       border-radius: 50%;
       background: #FFFBEB;
-      box-shadow: 0 0 8px #FFFBEB;
-      animation: twinkle var(--dur, 3s) ease-in-out infinite alternate;
+      animation: blink 2.5s ease-in-out infinite alternate;
     }
 
-    @keyframes twinkle {
-      from { opacity: 0.25; transform: scale(0.8); }
-      to { opacity: 1; transform: scale(1.25); }
-    }
-
-    .clouds-layer {
-      position: absolute;
-      inset: 0 0 42% 0;
+    @keyframes blink {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
     }
 
     .cloud {
       position: absolute;
-      background: rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      filter: blur(2px);
-      animation: driftCloud linear infinite;
+      background: rgba(255, 255, 255, 0.26);
+      border-radius: 50px;
+      animation: cloudMove 45s linear infinite;
     }
 
     .cloud::before, .cloud::after {
@@ -155,120 +138,81 @@
       border-radius: 50%;
     }
 
-    .cloud::before { width: 52%; height: 155%; top: -72%; left: 16%; }
-    .cloud::after { width: 38%; height: 125%; top: -48%; right: 18%; }
+    .cloud::before { width: 50%; height: 150%; top: -70%; left: 16%; }
+    .cloud::after { width: 38%; height: 120%; top: -45%; right: 16%; }
 
-    @keyframes driftCloud {
+    @keyframes cloudMove {
       from { transform: translateX(-160px); }
-      to { transform: translateX(calc(100vw + 180px)); }
-    }
-
-    .birds-layer {
-      position: absolute;
-      top: 15%;
-      left: 0;
-      width: 100%;
-      height: 120px;
+      to { transform: translateX(calc(100vw + 160px)); }
     }
 
     .bird {
       position: absolute;
-      width: 18px;
-      height: 8px;
-      opacity: 0.55;
-      animation: glideBird 22s linear infinite;
+      top: 12%;
+      width: 20px;
+      height: 10px;
+      animation: birdFly 20s linear infinite;
     }
 
-    .bird svg {
-      width: 100%;
-      height: 100%;
-      stroke: #1E3A5F;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      animation: flap 0.9s ease-in-out infinite alternate;
+    @keyframes birdFly {
+      from { transform: translate(-40px, 8px); }
+      to { transform: translate(calc(100vw + 40px), -10px); }
     }
 
-    @keyframes glideBird {
-      0% { transform: translate(-40px, 12px); }
-      50% { transform: translate(50vw, -8px); }
-      100% { transform: translate(calc(100vw + 50px), 6px); }
-    }
-
-    @keyframes flap {
-      from { transform: scaleY(1); }
-      to { transform: scaleY(0.55); }
-    }
-
-    .landscape-svg {
+    .landscape {
       position: absolute;
       bottom: 0;
-      left: -4%;
-      width: 108%;
-      height: 58%;
-      transition: transform 0.25s ease-out;
+      left: 0;
+      width: 100%;
+      height: 54%;
     }
 
-    .ridge-far { fill: var(--ridge-far); transition: fill 0.9s ease; }
-    .ridge-mid { fill: var(--ridge-mid); transition: fill 0.9s ease; }
-    .ridge-near { fill: var(--ridge-near); transition: fill 0.9s ease; }
-    .water-fill { fill: url(#waterGrad); }
+    .ridge-far { fill: var(--ridge-far); transition: fill 0.8s ease; }
+    .ridge-mid { fill: var(--ridge-mid); transition: fill 0.8s ease; }
+    .ridge-near { fill: var(--ridge-near); transition: fill 0.8s ease; }
+    .water-top { fill: var(--water-top); transition: fill 0.8s ease; }
+    .water-bot { fill: var(--water-bot); transition: fill 0.8s ease; }
 
-    .pines-group { opacity: var(--pine-opacity); transition: opacity 0.8s ease; }
-    .palms-group { opacity: var(--palm-opacity); transition: opacity 0.8s ease; }
+    .pines { opacity: var(--pine-show); transition: opacity 0.8s ease; }
+    .palms { opacity: var(--palm-show); transition: opacity 0.8s ease; }
 
     .sway {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: treeSway 5.5s ease-in-out infinite alternate;
+      animation: swayTree 5s ease-in-out infinite alternate;
     }
 
-    @keyframes treeSway {
+    @keyframes swayTree {
       from { transform: rotate(-2deg); }
-      to { transform: rotate(2.4deg); }
+      to { transform: rotate(2.5deg); }
     }
 
-    .mist-band {
+    .mist {
       position: absolute;
-      bottom: 24%;
-      left: -20%;
-      width: 140%;
-      height: 90px;
-      background: radial-gradient(ellipse at center, rgba(253, 251, 247, 0.34) 0%, rgba(253, 251, 247, 0) 72%);
-      filter: blur(10px);
-      animation: mistFloat 11s ease-in-out infinite alternate;
+      bottom: 22%;
+      left: -15%;
+      width: 130%;
+      height: 70px;
+      background: radial-gradient(ellipse at center, rgba(253, 251, 247, 0.35) 0%, transparent 70%);
+      animation: mistSlide 10s ease-in-out infinite alternate;
     }
 
-    @keyframes mistFloat {
-      from { transform: translateX(-3%) scaleY(0.95); }
-      to { transform: translateX(3%) scaleY(1.08); }
-    }
-
-    .water-shimmer {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 22%;
-      overflow: hidden;
+    @keyframes mistSlide {
+      from { transform: translateX(-3%); }
+      to { transform: translateX(3%); }
     }
 
     .ripple {
       position: absolute;
       height: 2px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.38);
-      animation: shimmerLine 4.2s ease-in-out infinite alternate;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.42);
+      animation: rippleMove 4s ease-in-out infinite alternate;
     }
 
-    @keyframes shimmerLine {
-      from { transform: translateX(-14px) scaleX(0.85); opacity: 0.22; }
-      to { transform: translateX(14px) scaleX(1.15); opacity: 0.65; }
-    }
-
-    .particles-layer {
-      position: absolute;
-      inset: 0;
+    @keyframes rippleMove {
+      from { transform: translateX(-10px) scaleX(0.9); opacity: 0.25; }
+      to { transform: translateX(10px) scaleX(1.15); opacity: 0.7; }
     }
 
     .firefly {
@@ -277,61 +221,53 @@
       height: 5px;
       border-radius: 50%;
       background: #FEF3C7;
-      box-shadow: 0 0 10px #F59E0B, 0 0 18px #FEF3C7;
-      animation: floatFirefly var(--fdur, 8s) ease-in-out infinite alternate;
+      box-shadow: 0 0 10px #F59E0B;
+      animation: floatDot 7s ease-in-out infinite alternate;
     }
 
-    @keyframes floatFirefly {
-      0% { transform: translate(0, 0) scale(0.8); opacity: 0.25; }
-      50% { opacity: 0.95; }
-      100% { transform: translate(var(--fx, 22px), var(--fy, -36px)) scale(1.2); opacity: 0.35; }
+    @keyframes floatDot {
+      from { transform: translate(0, 0); opacity: 0.3; }
+      to { transform: translate(18px, -28px); opacity: 0.95; }
     }
 
-    /* Foreground Container */
-    .page-wrap {
+    /* Foreground Content (Always visible above background) */
+    .main-container {
       position: relative;
-      z-index: 2;
-      max-width: 440px;
+      z-index: 10;
+      max-width: 430px;
       margin: 0 auto;
-      padding: 18px 16px 36px;
+      padding: 18px 16px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 15px;
     }
 
-    /* Theme Switcher Pill */
-    .theme-bar {
+    .theme-switcher {
       display: flex;
       align-items: center;
       gap: 4px;
       padding: 5px;
       border-radius: 999px;
-      background: rgba(253, 251, 247, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
-      animation: fadeSlideDown 0.55s ease both;
+      background: rgba(253, 251, 247, 0.92);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
     }
 
     .theme-btn {
       border: none;
       background: transparent;
-      color: var(--text-main);
+      color: #1E3A5F;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 12px;
       font-weight: 700;
       padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
     .theme-btn.active {
       background: #1E3A5F;
       color: #FDFBF7;
-      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.28);
     }
 
     .sound-btn {
@@ -339,125 +275,92 @@
       height: 28px;
       border-radius: 50%;
       border: none;
-      background: rgba(16, 185, 129, 0.16);
-      color: #059669;
+      background: rgba(16, 185, 129, 0.18);
       font-size: 13px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      margin-left: 2px;
     }
 
-    /* Studio Header */
-    .studio-header {
+    .header {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      animation: fadeSlideDown 0.65s ease both;
+      gap: 7px;
     }
 
-    .studio-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+    .studio-badge {
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(253, 251, 247, 0.92);
+      background: #FDFBF7;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: #1E3A5F;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
     }
 
-    .studio-emblem {
-      width: 68px;
-      height: 68px;
+    .logo-box {
+      width: 66px;
+      height: 66px;
       border-radius: 20px;
-      background: linear-gradient(145deg, #FFFFFF, #F4EFE6);
-      padding: 3px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), 0 0 0 3px rgba(255, 255, 255, 0.55);
-      animation: floatEmblem 4.5s ease-in-out infinite;
-    }
-
-    .studio-emblem-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 17px;
-      background: linear-gradient(135deg, #ECFDF5 0%, #FEF3C7 100%);
+      background: #FDFBF7;
       display: grid;
       place-items: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      animation: bobLogo 4s ease-in-out infinite;
     }
 
-    @keyframes floatEmblem {
+    @keyframes bobLogo {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-4px); }
     }
 
-    .studio-title {
+    h1 {
       font-family: 'Fredoka', sans-serif;
       font-size: 30px;
       font-weight: 700;
       color: #FFFFFF;
-      letter-spacing: 0.2px;
-      text-shadow: 0 3px 14px rgba(15, 23, 42, 0.35);
+      text-shadow: 0 3px 12px rgba(15, 23, 42, 0.45);
     }
 
-    .studio-sub {
+    .subtitle {
       font-size: 14px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.35);
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
     }
 
-    /* Game Cards */
-    .game-card {
+    .card {
       width: 100%;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid var(--card-border);
-      border-radius: 24px;
+      background: rgba(253, 251, 247, 0.96);
+      border-radius: 22px;
       padding: 16px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 13px;
-      animation: fadeSlideUp 0.7s ease both;
-      transition: transform 0.25s ease;
+      gap: 12px;
     }
 
-    .game-card:nth-of-type(2) {
-      animation-delay: 0.12s;
-    }
-
-    .card-top {
+    .card-header {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .game-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
     }
 
-    .icon-word {
-      background: linear-gradient(135deg, #0EA5E9 0%, #10B981 100%);
-    }
+    .icon-emerald { background: linear-gradient(135deg, #0EA5E9, #10B981); }
+    .icon-amber { background: linear-gradient(135deg, #F59E0B, #10B981); }
 
-    .icon-num {
-      background: linear-gradient(135deg, #F59E0B 0%, #10B981 100%);
-    }
-
-    .badge {
+    .tag {
       display: inline-block;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 11px;
@@ -467,127 +370,96 @@
       margin-bottom: 3px;
     }
 
-    .badge-word {
-      background: rgba(16, 185, 129, 0.15);
-      color: #047857;
-    }
+    .tag-emerald { background: #D1FAE5; color: #047857; }
+    .tag-amber { background: #FEF3C7; color: #B45309; }
 
-    .badge-num {
-      background: rgba(245, 158, 11, 0.18);
-      color: #B45309;
-    }
-
-    .game-title {
+    h2 {
       font-family: 'Fredoka', sans-serif;
       font-size: 19px;
-      font-weight: 700;
       color: #1E3A5F;
       line-height: 1.15;
     }
 
-    .game-desc {
+    .desc {
       font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.35;
+      color: #475569;
       margin-top: 2px;
+      line-height: 1.35;
     }
 
-    /* Mini Interactive Puzzle Box */
-    .mini-box {
-      background: rgba(30, 58, 95, 0.05);
-      border: 1px solid rgba(30, 58, 95, 0.10);
-      border-radius: 16px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+    .puzzle-box {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 15px;
+      padding: 10px;
+      text-align: center;
     }
 
-    .mini-prompt {
+    .puzzle-hint {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: #1E3A5F;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-bottom: 8px;
     }
 
-    .tile-row {
+    .tiles {
       display: flex;
-      gap: 7px;
       justify-content: center;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .tile {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--tile-bg);
-      border: 1.5px solid var(--tile-border);
-      box-shadow: 0 3px 0 #D6CEC0;
+      min-width: 39px;
+      height: 39px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: #FDFBF7;
+      border: 1.5px solid #CBD5E1;
+      box-shadow: 0 3px 0 #CBD5E1;
       font-family: 'Fredoka', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: #1E3A5F;
-      display: grid;
+      display: inline-grid;
       place-items: center;
       cursor: pointer;
-      user-select: none;
-      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .tile:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #D6CEC0;
-    }
-
-    .tile.selected {
+    .tile.active {
       background: #F59E0B;
       border-color: #D97706;
-      color: #FFFFFF;
       box-shadow: 0 3px 0 #B45309;
-      transform: translateY(-2px);
+      color: #FFFFFF;
     }
 
-    .tile.solved {
+    .tile.done {
       background: #10B981;
       border-color: #059669;
-      color: #FFFFFF;
       box-shadow: 0 3px 0 #047857;
-      animation: popTile 0.35s ease;
+      color: #FFFFFF;
     }
 
-    .tile.equation {
-      width: auto;
-      padding: 0 11px;
-      cursor: default;
-      background: #F1F5F9;
+    .tile.static {
+      background: #E2E8F0;
       box-shadow: none;
+      cursor: default;
     }
 
-    .tile.slot {
+    .tile.blank {
       border-style: dashed;
       border-color: #10B981;
       color: #10B981;
       cursor: default;
     }
 
-    @keyframes popTile {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.16); }
-      100% { transform: scale(1); }
-    }
-
-    /* CTA Download Button */
-    .cta-btn {
+    .btn-download {
       position: relative;
       overflow: hidden;
       width: 100%;
       padding: 13px 16px;
-      border-radius: 15px;
+      border-radius: 14px;
       text-decoration: none;
       font-family: 'Fredoka', sans-serif;
       font-size: 16px;
@@ -596,131 +468,301 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      gap: 8px;
     }
 
-    .cta-emerald {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.36);
     }
 
-    .cta-amber {
-      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    .btn-amber {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.36);
     }
 
-    .cta-btn:active {
-      transform: scale(0.98);
-    }
-
-    .cta-btn::after {
+    .btn-download::after {
       content: '';
       position: absolute;
       top: 0;
-      left: -120%;
-      width: 70%;
+      left: -100%;
+      width: 60%;
       height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
       transform: skewX(-20deg);
-      animation: shimmerSweep 3.4s infinite;
+      animation: shine 3.2s infinite;
     }
 
-    @keyframes shimmerSweep {
-      0%, 60% { left: -120%; }
-      100% { left: 160%; }
+    @keyframes shine {
+      0%, 55% { left: -100%; }
+      100% { left: 150%; }
     }
 
-    .footer-note {
+    .footer {
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
-      margin-top: 2px;
-    }
-
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.5);
     }
   </style>
 </head>
 <body data-theme="mountain">
-  <!-- Animated Multi-Layer Scenic Stage -->
-  <div class="scenic-stage" aria-hidden="true">
-    <div class="sun-halo"></div>
-    <div class="stars-layer" id="starsLayer"></div>
 
-    <div class="clouds-layer">
-      <div class="cloud" style="top:11%; width:110px; height:28px; animation-duration:42s; animation-delay:-8s;"></div>
-      <div class="cloud" style="top:21%; width:145px; height:34px; animation-duration:56s; animation-delay:-24s;"></div>
-      <div class="cloud" style="top:8%; width:84px; height:22px; animation-duration:36s; animation-delay:-18s;"></div>
+  <!-- Animated Scenic Background -->
+  <div class="scenic-bg" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="cloud" style="top:10%; width:110px; height:26px; animation-duration:44s;"></div>
+    <div class="cloud" style="top:19%; width:140px; height:32px; animation-duration:58s; animation-delay:-20s;"></div>
+
+    <div class="bird">
+      <svg viewBox="0 0 24 12" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round">
+        <path d="M2 9 Q7 2 12 8 Q17 2 22 9" />
+      </svg>
     </div>
 
-    <div class="birds-layer">
-      <div class="bird" style="top:14px; animation-delay:-3s;">
-        <svg viewBox="0 0 24 12"><path d="M2 9 Q7 2 12 8 Q17 2 22 9"/></svg>
-      </div>
-      <div class="bird" style="top:32px; width:14px; animation-delay:-5.5s;">
-        <svg viewBox="0 0 24 12"><path d="M2 9 Q7 2 12 8 Q17 2 22 9"/></svg>
-      </div>
-    </div>
+    <svg class="landscape" viewBox="0 0 800 440" preserveAspectRatio="none">
+      <path class="ridge-far" d="M0 220 L120 125 L250 205 L390 105 L530 195 L670 120 L800 195 L800 320 L0 320 Z" />
+      <path class="ridge-mid" d="M0 260 Q170 180 340 250 T660 225 L800 250 L800 340 L0 340 Z" />
+      <path class="ridge-near" d="M0 295 Q210 260 430 298 T800 285 L800 360 L0 360 Z" />
 
-    <svg class="landscape-svg" id="landscapeSvg" viewBox="0 0 800 460" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" style="stop-color:var(--water-top); stop-opacity:0.95" />
-          <stop offset="100%" style="stop-color:var(--water-bot); stop-opacity:1" />
-        </linearGradient>
-      </defs>
-
-      <!-- Far Mountain Ridges -->
-      <path class="ridge-far" d="M0 240 L110 140 L235 215 L370 115 L510 205 L655 130 L800 210 L800 340 L0 340 Z" />
-
-      <!-- Mid Valley Hills -->
-      <path class="ridge-mid" d="M0 275 Q155 190 315 265 T620 240 L800 265 L800 360 L0 360 Z" />
-
-      <!-- Near Shoreline -->
-      <path class="ridge-near" d="M0 315 Q200 275 420 318 T800 300 L800 380 L0 380 Z" />
-
-      <!-- Pine Trees (Mountain & Twilight Themes) -->
-      <g class="pines-group">
-        <g class="sway" transform="translate(85, 295)">
-          <polygon points="0,-42 -16,-12 16,-12" fill="#133836" />
-          <polygon points="0,-28 -20,4 20,4" fill="#133836" />
+      <g class="pines">
+        <g class="sway" transform="translate(80, 282)">
+          <polygon points="0,-40 -15,-10 15,-10" fill="#133836" />
+          <polygon points="0,-26 -19,4 19,4" fill="#133836" />
         </g>
-        <g class="sway" style="animation-delay:-1.4s" transform="translate(122, 303)">
-          <polygon points="0,-32 -12,-8 12,-8" fill="#184643" />
-          <polygon points="0,-20 -15,4 15,4" fill="#184643" />
-        </g>
-        <g class="sway" style="animation-delay:-2.2s" transform="translate(690, 296)">
-          <polygon points="0,-44 -17,-10 17,-10" fill="#133836" />
-          <polygon points="0,-28 -21,6 21,6" fill="#133836" />
+        <g class="sway" transform="translate(710, 282)">
+          <polygon points="0,-42 -16,-10 16,-10" fill="#133836" />
+          <polygon points="0,-26 -20,5 20,5" fill="#133836" />
         </g>
       </g>
 
-      <!-- Tropical Palms (Lagoon Theme) -->
-      <g class="palms-group">
-        <g class="sway" transform="translate(92, 306)">
-          <path d="M0 0 Q-6 -26 -14 -46" stroke="#78350F" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M-14 -46 Q-34 -52 -42 -36 M-14 -46 Q-26 -66 -6 -62 M-14 -46 Q8 -64 14 -44 M-14 -46 Q4 -42 10 -28" stroke="#065F46" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g class="palms">
+        <g class="sway" transform="translate(88, 290)">
+          <path d="M0 0 Q-6 -25 -14 -44" stroke="#78350F" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M-14 -44 Q-32 -50 -40 -34 M-14 -44 Q-24 -64 -6 -60 M-14 -44 Q8 -62 14 -42" stroke="#065F46" stroke-width="4" fill="none" stroke-linecap="round" />
         </g>
-        <g class="sway" style="animation-delay:-1.8s" transform="translate(705, 304)">
-          <path d="M0 0 Q6 -28 14 -48" stroke="#78350F" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M14 -48 Q34 -54 42 -38 M14 -48 Q26 -68 6 -64 M14 -48 Q-8 -66 -14 -46 M14 -48 Q-4 -44 -10 -30" stroke="#065F46" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="sway" transform="translate(705, 288)">
+          <path d="M0 0 Q6 -26 14 -45" stroke="#78350F" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M14 -45 Q32 -51 40 -35 M14 -45 Q24 -65 6 -61 M14 -45 Q-8 -63 -14 -43" stroke="#065F46" stroke-width="4" fill="none" stroke-linecap="round" />
         </g>
       </g>
 
-      <!-- Lake / Lagoon Water -->
-      <rect class="water-fill" x="0" y="332" width="800" height="128" />
+      <rect class="water-top" x="0" y="315" width="800" height="55" />
+      <rect class="water-bot" x="0" y="365" width="800" height="75" />
     </svg>
 
-    <div class="mist-band"></div>
+    <div class="mist"></div>
+    <div class="ripple" style="bottom:14%; left:18%; width:75px;"></div>
+    <div class="ripple" style="bottom:9%; left:54%; width:95px; animation-delay:-1.5s;"></div>
+    <div class="ripple" style="bottom:6%; left:28%; width:65px; animation-delay:-2.5s;"></div>
+    <div id="fireflies"></div>
+  </div>
 
-    <div class="water-shimmer">
-      <d
+  <!-- Foreground Cards & Controls -->
+  <main class="main-container">
+    <div class="theme-switcher">
+      <button class="theme-btn active" data-theme-pick="mountain">🏔️ Mountain</button>
+      <button class="theme-btn" data-theme-pick="lagoon">🌴 Lagoon</button>
+      <button class="theme-btn" data-theme-pick="twilight">🌙 Twilight</button>
+      <button class="sound-btn" id="soundBtn" title="Sound">🔊</button>
+    </div>
+
+    <header class="header">
+      <div class="studio-badge">🎮 Indie Puzzle Studio</div>
+      <div class="logo-box">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M14 6a3 3 0 0 1 6 0v2h5a3 3 0 0 1 3 3v5h-2a3 3 0 0 0 0 6h2v5a3 3 0 0 1-3 3h-5v-2a3 3 0 0 0-6 0v2H9a3 3 0 0 1-3-3v-5h2a3 3 0 0 0 0-6H6v-5a3 3 0 0 1 3-3h5V6Z" fill="#10B981" stroke="#059669" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h1>Volis Games</h1>
+      <p class="subtitle">Cozy &amp; clever offline puzzles for Android ✨</p>
+    </header>
+
+    <!-- Game 1 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="app-icon icon-emerald">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <path d="M6 22C10 14 16 10 26 10C21 15 19 19 22 23H6V22Z" fill="#FDFBF7"/>
+            <circle cx="22" cy="8" r="2.5" fill="#FDE68A"/>
+          </svg>
+        </div>
+        <div>
+          <span class="tag tag-emerald">Word &amp; Story</span>
+          <h2>Word Search: Scenic Journey</h2>
+          <p class="desc">Find hidden words &amp; unlock illustrated comic chapters</p>
+        </div>
+      </div>
+
+      <div class="puzzle-box">
+        <div class="puzzle-hint" id="wordHint">🔍 Tap letters in order to spell <strong>CALM</strong></div>
+        <div class="tiles" id="wordRow">
+          <button class="tile" data-char="L">L</button>
+          <button class="tile" data-char="C">C</button>
+          <button class="tile" data-char="M">M</button>
+          <button class="tile" data-char="A">A</button>
+        </div>
+      </div>
+
+      <a class="btn-download btn-emerald" id="linkWordSearch" href="https://play.google.com/store/search?q=Word%20Search%3A%20Scenic%20Journey%20Volis%20Games&c=apps" target="_blank" rel="noopener">
+        ▶ Install Free on Google Play
+      </a>
+    </section>
+
+    <!-- Game 2 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="app-icon icon-amber">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <rect x="5" y="5" width="9" height="9" rx="2" fill="#FDFBF7"/>
+            <rect x="18" y="5" width="9" height="9" rx="2" fill="#FEF3C7"/>
+            <rect x="5" y="18" width="9" height="9" rx="2" fill="#FEF3C7"/>
+            <rect x="18" y="18" width="9" height="9" rx="2" fill="#FDFBF7"/>
+            <text x="9.5" y="12" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">1</text>
+            <text x="22.5" y="12" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">2</text>
+            <text x="9.5" y="25" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">3</text>
+            <text x="22.5" y="25" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">4</text>
+          </svg>
+        </div>
+        <div>
+          <span class="tag tag-amber">Brain &amp; Logic</span>
+          <h2>Num Tile: Math Cross</h2>
+          <p class="desc">Relaxing number crosswords to sharpen your mind</p>
+        </div>
+      </div>
+
+      <div class="puzzle-box">
+        <div class="puzzle-hint" id="numHint">🧩 Tap the missing tile to solve</div>
+        <div class="tiles">
+          <span class="tile static">4 +</span>
+          <span class="tile blank" id="numSlot">?</span>
+          <span class="tile static">= 9</span>
+          <button class="tile" data-val="3">3</button>
+          <button class="tile" data-val="5">5</button>
+          <button class="tile" data-val="7">7</button>
+        </div>
+      </div>
+
+      <a class="btn-download btn-amber" id="linkNumTile" href="https://play.google.com/store/search?q=Num%20Tile%20Math%20Cross%20Volis%20Games&c=apps" target="_blank" rel="noopener">
+        ▶ Install Free on Google Play
+      </a>
+    </section>
+
+    <p class="footer">Made with 💜 by Volis Games</p>
+  </main>
+
+  <script>
+    // Replace these URLs with your direct Google Play package links anytime:
+    const GAME_LINKS = {
+      wordSearch: "https://play.google.com/store/search?q=Word%20Search%3A%20Scenic%20Journey%20Volis%20Games&c=apps",
+      numTile: "https://play.google.com/store/search?q=Num%20Tile%20Math%20Cross%20Volis%20Games&c=apps"
+    };
+
+    document.getElementById("linkWordSearch").href = GAME_LINKS.wordSearch;
+    document.getElementById("linkNumTile").href = GAME_LINKS.numTile;
+
+    // Gentle chime audio
+    let muted = false;
+    let ctx = null;
+    function chime(freq) {
+      if (muted) return;
+      try {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.12, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start();
+        o.stop(ctx.currentTime + 0.22);
+      } catch (e) {}
+    }
+
+    document.getElementById("soundBtn").onclick = function () {
+      muted = !muted;
+      this.textContent = muted ? "🔇" : "🔊";
+      if (!muted) chime(659);
+    };
+
+    // Stars & fireflies
+    const starsEl = document.getElementById("stars");
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.top = (Math.random() * 90) + "%";
+      s.style.animationDelay = (-Math.random() * 2.5) + "s";
+      starsEl.appendChild(s);
+    }
+
+    const fliesEl = document.getElementById("fireflies");
+    for (let i = 0; i < 14; i++) {
+      const f = document.createElement("div");
+      f.className = "firefly";
+      f.style.left = (10 + Math.random() * 80) + "%";
+      f.style.top = (25 + Math.random() * 60) + "%";
+      f.style.animationDelay = (-Math.random() * 6) + "s";
+      fliesEl.appendChild(f);
+    }
+
+    // Theme switcher
+    document.querySelectorAll("[data-theme-pick]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.setAttribute("data-theme", btn.dataset.themePick);
+        chime(587);
+      };
+    });
+
+    // Mini Word Puzzle ("CALM")
+    const word = "CALM";
+    const scale = [523, 587, 659, 784];
+    let picked = [];
+    document.querySelectorAll("#wordRow .tile").forEach(btn => {
+      btn.onclick = () => {
+        if (btn.classList.contains("done")) return;
+        if (btn.dataset.char === word[picked.length]) {
+          chime(scale[picked.length]);
+          btn.classList.add("active");
+          picked.push(btn);
+          if (picked.length === word.length) {
+            picked.forEach(t => { t.classList.remove("active"); t.classList.add("done"); });
+            document.getElementById("wordHint").innerHTML = "✨ Solved <strong>CALM</strong>! Ready for 500+ scenic levels?";
+          }
+        } else {
+          chime(260);
+          picked.forEach(t => t.classList.remove("active"));
+          picked = [];
+          document.getElementById("wordHint").innerHTML = "🔍 Tap in order: <strong>C → A → L → M</strong>";
+        }
+      };
+    });
+
+    // Mini Num Puzzle ("4 + 5 = 9")
+    document.querySelectorAll("[data-val]").forEach(btn => {
+      btn.onclick = () => {
+        if (btn.dataset.val === "5") {
+          chime(659);
+          setTimeout(() => chime(784), 110);
+          const slot = document.getElementById("numSlot");
+          slot.textContent = "5";
+          slot.classList.add("done");
+          btn.classList.add("done");
+          document.getElementById("numHint").innerHTML = "🎉 <strong>4 + 5 = 9!</strong> Sharp mind!";
+        } else {
+          chime(260);
+          document.getElementById("numHint").innerHTML = "💡 Try again — what plus 4 equals 9?";
+        }
+      };
+    });
+  </script>
+</body>
+</html>
+    
