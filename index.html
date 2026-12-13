@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E3A5F" />
   <title>Volis Games — Cozy &amp; Clever Offline Puzzles for Android</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +51,7 @@
       --water-bot: #071E26;
       --palm-show: 0;
       --pine-show: 1;
-      --star-show: 0.9;
+      --star-show: 0.92;
     }
 
     * {
@@ -69,7 +70,7 @@
       position: relative;
     }
 
-    /* Background Scenic Stage (Strictly behind content) */
+    /* Animated Scenic Background */
     .scenic-bg {
       position: fixed;
       top: 0;
@@ -85,18 +86,18 @@
 
     .sun-orb {
       position: absolute;
-      top: 14%;
+      top: 13%;
       right: 12%;
-      width: 110px;
-      height: 110px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       background: radial-gradient(circle, #FFFBEB 25%, var(--sun-glow) 68%, transparent 72%);
-      box-shadow: 0 0 60px 20px var(--sun-glow);
+      box-shadow: 0 0 65px 22px var(--sun-glow);
       animation: sunPulse 6s ease-in-out infinite alternate;
     }
 
     @keyframes sunPulse {
-      from { transform: scale(0.95); opacity: 0.82; }
+      from { transform: scale(0.95); opacity: 0.84; }
       to { transform: scale(1.08); opacity: 1; }
     }
 
@@ -128,7 +129,7 @@
       position: absolute;
       background: rgba(255, 255, 255, 0.26);
       border-radius: 50px;
-      animation: cloudMove 45s linear infinite;
+      animation: cloudMove 44s linear infinite;
     }
 
     .cloud::before, .cloud::after {
@@ -148,10 +149,10 @@
 
     .bird {
       position: absolute;
-      top: 12%;
+      top: 11%;
       width: 20px;
       height: 10px;
-      animation: birdFly 20s linear infinite;
+      animation: birdFly 21s linear infinite;
     }
 
     @keyframes birdFly {
@@ -206,13 +207,13 @@
       position: absolute;
       height: 2px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.44);
       animation: rippleMove 4s ease-in-out infinite alternate;
     }
 
     @keyframes rippleMove {
       from { transform: translateX(-10px) scaleX(0.9); opacity: 0.25; }
-      to { transform: translateX(10px) scaleX(1.15); opacity: 0.7; }
+      to { transform: translateX(10px) scaleX(1.15); opacity: 0.72; }
     }
 
     .firefly {
@@ -230,13 +231,13 @@
       to { transform: translate(18px, -28px); opacity: 0.95; }
     }
 
-    /* Foreground Content (Always visible above background) */
+    /* Foreground Content */
     .main-container {
       position: relative;
       z-index: 10;
       max-width: 430px;
       margin: 0 auto;
-      padding: 18px 16px 40px;
+      padding: 18px 16px 42px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -249,7 +250,7 @@
       gap: 4px;
       padding: 5px;
       border-radius: 999px;
-      background: rgba(253, 251, 247, 0.92);
+      background: rgba(253, 251, 247, 0.94);
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
     }
 
@@ -263,6 +264,7 @@
       padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .theme-btn.active {
@@ -300,8 +302,8 @@
     }
 
     .logo-box {
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       border-radius: 20px;
       background: #FDFBF7;
       display: grid;
@@ -317,7 +319,7 @@
 
     h1 {
       font-family: 'Fredoka', sans-serif;
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 700;
       color: #FFFFFF;
       text-shadow: 0 3px 12px rgba(15, 23, 42, 0.45);
@@ -332,13 +334,14 @@
 
     .card {
       width: 100%;
-      background: rgba(253, 251, 247, 0.96);
+      background: rgba(253, 251, 247, 0.97);
       border-radius: 22px;
       padding: 16px;
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transition: transform 0.2s ease;
     }
 
     .card-header {
@@ -348,17 +351,25 @@
     }
 
     .app-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
     }
 
     .icon-emerald { background: linear-gradient(135deg, #0EA5E9, #10B981); }
     .icon-amber { background: linear-gradient(135deg, #F59E0B, #10B981); }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
 
     .tag {
       display: inline-block;
@@ -367,11 +378,11 @@
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 3px;
     }
 
     .tag-emerald { background: #D1FAE5; color: #047857; }
     .tag-amber { background: #FEF3C7; color: #B45309; }
+    .tag-offline { background: #E2E8F0; color: #334155; }
 
     h2 {
       font-family: 'Fredoka', sans-serif;
@@ -411,10 +422,10 @@
     }
 
     .tile {
-      min-width: 39px;
-      height: 39px;
+      min-width: 40px;
+      height: 40px;
       padding: 0 8px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: #FDFBF7;
       border: 1.5px solid #CBD5E1;
       box-shadow: 0 3px 0 #CBD5E1;
@@ -425,6 +436,12 @@
       display: inline-grid;
       place-items: center;
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1;
     }
 
     .tile.active {
@@ -458,7 +475,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 14px;
       text-decoration: none;
       font-family: 'Fredoka', sans-serif;
@@ -469,6 +486,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
     }
 
     .btn-emerald {
@@ -496,6 +519,30 @@
     @keyframes shine {
       0%, 55% { left: -100%; }
       100% { left: 150%; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1E3A5F;
+      color: #FDFBF7;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .footer {
@@ -580,7 +627,7 @@
       <p class="subtitle">Cozy &amp; clever offline puzzles for Android ✨</p>
     </header>
 
-    <!-- Game 1 -->
+    <!-- Game 1: Word Search: Scenic Journey -->
     <section class="card">
       <div class="card-header">
         <div class="app-icon icon-emerald">
@@ -590,7 +637,10 @@
           </svg>
         </div>
         <div>
-          <span class="tag tag-emerald">Word &amp; Story</span>
+          <div class="meta-row">
+            <span class="tag tag-emerald">Word &amp; Story</span>
+            <span class="tag tag-offline">Free • Offline</span>
+          </div>
           <h2>Word Search: Scenic Journey</h2>
           <p class="desc">Find hidden words &amp; unlock illustrated comic chapters</p>
         </div>
@@ -606,12 +656,18 @@
         </div>
       </div>
 
-      <a class="btn-download btn-emerald" id="linkWordSearch" href="https://play.google.com/store/apps/details?id=com.aistudio.wordsearchexplorer.gqtmxc" target="_blank" rel="noopener">
+      <a
+        class="btn-download btn-emerald store-link"
+        data-pkg="com.aistudio.wordsearchexplorer.gqtmxc"
+        href="https://play.google.com/store/apps/details?id=com.aistudio.wordsearchexplorer.gqtmxc"
+        target="_top"
+        rel="noopener"
+      >
         ▶ Install Free on Google Play
       </a>
     </section>
 
-    <!-- Game 2 -->
+    <!-- Game 2: Num Tile: Math Cross -->
     <section class="card">
       <div class="card-header">
         <div class="app-icon icon-amber">
@@ -627,7 +683,10 @@
           </svg>
         </div>
         <div>
-          <span class="tag tag-amber">Brain &amp; Logic</span>
+          <div class="meta-row">
+            <span class="tag tag-amber">Brain &amp; Logic</span>
+            <span class="tag tag-offline">Free • Offline</span>
+          </div>
           <h2>Num Tile: Math Cross</h2>
           <p class="desc">Relaxing number crosswords to sharpen your mind</p>
         </div>
@@ -645,7 +704,13 @@
         </div>
       </div>
 
-      <a class="btn-download btn-amber" id="linkNumTile" href="https://play.google.com/store/apps/details?id=com.volis.numtile.mathcross" target="_blank" rel="noopener">
+      <a
+        class="btn-download btn-amber store-link"
+        data-pkg="com.volis.numtile.mathcross"
+        href="https://play.google.com/store/apps/details?id=com.volis.numtile.mathcross"
+        target="_top"
+        rel="noopener"
+      >
         ▶ Install Free on Google Play
       </a>
     </section>
@@ -653,15 +718,30 @@
     <p class="footer">Made with 💜 by Volis Games</p>
   </main>
 
-  <script>
-    // Replace these URLs with your direct Google Play package links anytime:
-    const GAME_LINKS = {
-      wordSearch: "https://play.google.com/store/search?q=Word%20Search%3A%20Scenic%20Journey%20Volis%20Games&c=apps",
-      numTile: "https://play.google.com/store/search?q=Num%20Tile%20Math%20Cross%20Volis%20Games&c=apps"
-    };
+  <div class="toast" id="toast">Opening Google Play Store… 🎮</div>
 
-    document.getElementById("linkWordSearch").href = GAME_LINKS.wordSearch;
-    document.getElementById("linkNumTile").href = GAME_LINKS.numTile;
+  <script>
+    // Direct Google Play Store opener (works in Chrome & Instagram in-app browser)
+    const toast = document.getElementById("toast");
+    document.querySelectorAll(".store-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const pkg = link.dataset.pkg;
+        const webUrl = "https://play.google.com/store/apps/details?id=" + pkg;
+        const isAndroid = /Android/i.test(navigator.userAgent);
+
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+
+        if (isAndroid) {
+          e.preventDefault();
+          // Launch native Play Store app directly on Android, fallback to web URL
+          window.location.href = "market://details?id=" + pkg;
+          setTimeout(() => {
+            window.location.href = webUrl;
+          }, 700);
+        }
+      });
+    });
 
     // Gentle chime audio
     let muted = false;
@@ -765,4 +845,5 @@
   </script>
 </body>
 </html>
+
     
