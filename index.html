@@ -3,55 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1E3A5F" />
-  <title>Volis Games — Cozy &amp; Clever Offline Puzzles for Android</title>
+  <title>Volis Games — Cozy & Clever Puzzles for Android</title>
+  <meta name="description" content="Play Word Search: Scenic Journey (50 languages, 2–5 players online, comic rewards) and Num Tile: Math Cross free on Google Play." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sky-top: #1E3A5F;
-      --sky-mid: #4A8B9C;
-      --sky-low: #F8C97F;
-      --sun-glow: #F59E0B;
-      --ridge-far: #3B6E7C;
-      --ridge-mid: #275856;
-      --ridge-near: #173F3F;
-      --water-top: #178577;
-      --water-bot: #0D3B46;
-      --palm-show: 0;
-      --pine-show: 1;
-      --star-show: 0.2;
+      --bg-top: #1d4e66;
+      --bg-mid: #4e808a;
+      --bg-bottom: #d9b578;
+      --sun-core: #fff6cf;
+      --sun-glow: rgba(255, 200, 96, 0.55);
+      --hill-far: #2d5a68;
+      --hill-mid: #234955;
+      --water-base: #126b6e;
+      --card-bg: #fffbf2;
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text-dark: #162b38;
+      --text-muted: #4b616e;
+      --teal-primary: #0f8a73;
+      --teal-dark: #0a6b59;
+      --amber-primary: #ff8c1a;
+      --amber-dark: #d96b00;
     }
 
-    body[data-theme="lagoon"] {
-      --sky-top: #0284C7;
-      --sky-mid: #38BDF8;
-      --sky-low: #BAE6FD;
-      --sun-glow: #FDE68A;
-      --ridge-far: #2DD4BF;
-      --ridge-mid: #14B8A6;
-      --ridge-near: #0F766E;
-      --water-top: #06B6D4;
-      --water-bot: #0369A1;
-      --palm-show: 1;
-      --pine-show: 0;
-      --star-show: 0;
+    body.theme-lagoon {
+      --bg-top: #0c6c84;
+      --bg-mid: #2ba6b0;
+      --bg-bottom: #9ce3d2;
+      --sun-core: #fffbe6;
+      --sun-glow: rgba(255, 232, 140, 0.65);
+      --hill-far: #178596;
+      --hill-mid: #0f6b7a;
+      --water-base: #0b5d69;
     }
 
-    body[data-theme="twilight"] {
-      --sky-top: #0F172A;
-      --sky-mid: #1E3A5F;
-      --sky-low: #3B6978;
-      --sun-glow: #93C5FD;
-      --ridge-far: #1E293B;
-      --ridge-mid: #162B3A;
-      --ridge-near: #0B1926;
-      --water-top: #114B5F;
-      --water-bot: #071E26;
-      --palm-show: 0;
-      --pine-show: 1;
-      --star-show: 0.92;
+    body.theme-twilight {
+      --bg-top: #151c3b;
+      --bg-mid: #353f6e;
+      --bg-bottom: #8e6c88;
+      --sun-core: #f4f6ff;
+      --sun-glow: rgba(190, 210, 255, 0.45);
+      --hill-far: #22294a;
+      --hill-mid: #181e38;
+      --water-base: #111830;
+    }
+
+    body.theme-sunset {
+      --bg-top: #4b2848;
+      --bg-mid: #b85652;
+      --bg-bottom: #f5b461;
+      --sun-core: #fff1b8;
+      --sun-glow: rgba(255, 166, 77, 0.65);
+      --hill-far: #592e46;
+      --hill-mid: #3d1e32;
+      --water-base: #291829;
     }
 
     * {
@@ -64,786 +71,611 @@
     body {
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #1E3A5F;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 76%, var(--water-bot) 100%);
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      transition: background 0.6s ease;
       overflow-x: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 36px;
     }
 
-    /* Animated Scenic Background */
-    .scenic-bg {
+    /* Scenic Background Elements */
+    .scenic-layer {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
+      inset: 0;
       pointer-events: none;
+      z-index: 0;
       overflow: hidden;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--sky-low) 76%, var(--water-bot) 100%);
-      transition: background 0.8s ease;
     }
 
     .sun-orb {
       position: absolute;
       top: 13%;
-      right: 12%;
+      right: 10%;
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      background: radial-gradient(circle, #FFFBEB 25%, var(--sun-glow) 68%, transparent 72%);
-      box-shadow: 0 0 65px 22px var(--sun-glow);
-      animation: sunPulse 6s ease-in-out infinite alternate;
+      background: radial-gradient(circle, var(--sun-core) 32%, rgba(255, 214, 120, 0.72) 68%, transparent 100%);
+      box-shadow: 0 0 65px 24px var(--sun-glow);
+      transition: all 0.6s ease;
     }
 
-    @keyframes sunPulse {
-      from { transform: scale(0.95); opacity: 0.84; }
-      to { transform: scale(1.08); opacity: 1; }
-    }
-
-    .stars {
+    .star-dot {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 50%;
-      opacity: var(--star-show);
-      transition: opacity 0.8s ease;
-    }
-
-    .star {
-      position: absolute;
-      width: 3px;
-      height: 3px;
+      background: rgba(255, 250, 224, 0.85);
       border-radius: 50%;
-      background: #FFFBEB;
-      animation: blink 2.5s ease-in-out infinite alternate;
+      animation: twinkle 3.6s infinite ease-in-out;
     }
 
-    @keyframes blink {
-      from { opacity: 0.25; }
-      to { opacity: 1; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
 
-    .cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.26);
-      border-radius: 50px;
-      animation: cloudMove 44s linear infinite;
-    }
-
-    .cloud::before, .cloud::after {
-      content: '';
-      position: absolute;
-      background: inherit;
-      border-radius: 50%;
-    }
-
-    .cloud::before { width: 50%; height: 150%; top: -70%; left: 16%; }
-    .cloud::after { width: 38%; height: 120%; top: -45%; right: 16%; }
-
-    @keyframes cloudMove {
-      from { transform: translateX(-160px); }
-      to { transform: translateX(calc(100vw + 160px)); }
-    }
-
-    .bird {
-      position: absolute;
-      top: 11%;
-      width: 20px;
-      height: 10px;
-      animation: birdFly 21s linear infinite;
-    }
-
-    @keyframes birdFly {
-      from { transform: translate(-40px, 8px); }
-      to { transform: translate(calc(100vw + 40px), -10px); }
-    }
-
-    .landscape {
+    .mountains-svg {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 54%;
+      height: 36vh;
+      min-height: 220px;
     }
 
-    .ridge-far { fill: var(--ridge-far); transition: fill 0.8s ease; }
-    .ridge-mid { fill: var(--ridge-mid); transition: fill 0.8s ease; }
-    .ridge-near { fill: var(--ridge-near); transition: fill 0.8s ease; }
-    .water-top { fill: var(--water-top); transition: fill 0.8s ease; }
-    .water-bot { fill: var(--water-bot); transition: fill 0.8s ease; }
-
-    .pines { opacity: var(--pine-show); transition: opacity 0.8s ease; }
-    .palms { opacity: var(--palm-show); transition: opacity 0.8s ease; }
-
-    .sway {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: swayTree 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes swayTree {
-      from { transform: rotate(-2deg); }
-      to { transform: rotate(2.5deg); }
-    }
-
-    .mist {
-      position: absolute;
-      bottom: 22%;
-      left: -15%;
-      width: 130%;
-      height: 70px;
-      background: radial-gradient(ellipse at center, rgba(253, 251, 247, 0.35) 0%, transparent 70%);
-      animation: mistSlide 10s ease-in-out infinite alternate;
-    }
-
-    @keyframes mistSlide {
-      from { transform: translateX(-3%); }
-      to { transform: translateX(3%); }
-    }
-
-    .ripple {
-      position: absolute;
-      height: 2px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.44);
-      animation: rippleMove 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes rippleMove {
-      from { transform: translateX(-10px) scaleX(0.9); opacity: 0.25; }
-      to { transform: translateX(10px) scaleX(1.15); opacity: 0.72; }
-    }
-
-    .firefly {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #FEF3C7;
-      box-shadow: 0 0 10px #F59E0B;
-      animation: floatDot 7s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatDot {
-      from { transform: translate(0, 0); opacity: 0.3; }
-      to { transform: translate(18px, -28px); opacity: 0.95; }
-    }
-
-    /* Foreground Content */
-    .main-container {
+    /* Main Container */
+    .container {
       position: relative;
-      z-index: 10;
-      max-width: 430px;
-      margin: 0 auto;
-      padding: 18px 16px 42px;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 15px;
     }
 
-    .theme-switcher {
-      display: flex;
+    /* Top Theme Switcher Pill */
+    .theme-bar {
+      display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px;
+      background: rgba(255, 252, 244, 0.94);
+      padding: 5px 6px;
       border-radius: 999px;
-      background: rgba(253, 251, 247, 0.94);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 8px 24px rgba(10, 30, 42, 0.22);
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
     }
 
     .theme-btn {
       border: none;
       background: transparent;
-      color: #1E3A5F;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.22s ease;
     }
 
     .theme-btn.active {
-      background: #1E3A5F;
-      color: #FDFBF7;
+      background: #0d7377;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(13, 115, 119, 0.35);
     }
 
-    .sound-btn {
-      width: 28px;
-      height: 28px;
+    .theme-icon-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      justify-content: center;
       border-radius: 50%;
-      border: none;
-      background: rgba(16, 185, 129, 0.18);
-      font-size: 13px;
-      cursor: pointer;
+      background: #fff1dc;
+      font-size: 14px;
     }
 
-    .header {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
+    .theme-icon-btn.active {
+      background: #ff8c1a;
+      color: #fff;
     }
 
+    /* Studio Header */
     .studio-badge {
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: #FDFBF7;
-      font-family: 'Space Grotesk', sans-serif;
+      background: rgba(255, 252, 244, 0.95);
+      color: var(--text-dark);
       font-size: 12px;
       font-weight: 700;
-      color: #1E3A5F;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
-    }
-
-    .logo-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      background: #FDFBF7;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
-      animation: bobLogo 4s ease-in-out infinite;
-    }
-
-    @keyframes bobLogo {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    h1 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 31px;
-      font-weight: 700;
-      color: #FFFFFF;
-      text-shadow: 0 3px 12px rgba(15, 23, 42, 0.45);
-    }
-
-    .subtitle {
-      font-size: 14px;
-      font-weight: 600;
-      color: #FFFFFF;
-      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.45);
-    }
-
-    .card {
-      width: 100%;
-      background: rgba(253, 251, 247, 0.97);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.2s ease;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .app-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
-    }
-
-    .icon-emerald { background: linear-gradient(135deg, #0EA5E9, #10B981); }
-    .icon-amber { background: linear-gradient(135deg, #F59E0B, #10B981); }
-
-    .meta-row {
-      display: flex;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      margin-bottom: 12px;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
     }
 
-    .tag {
-      display: inline-block;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .studio-logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #27b897, #0f8a73);
+      box-shadow: 0 10px 24px rgba(8, 42, 46, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
     }
 
-    .tag-emerald { background: #D1FAE5; color: #047857; }
-    .tag-amber { background: #FEF3C7; color: #B45309; }
-    .tag-offline { background: #E2E8F0; color: #334155; }
-
-    h2 {
+    .studio-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 19px;
-      color: #1E3A5F;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(10, 28, 40, 0.42);
+      letter-spacing: 0.2px;
       line-height: 1.15;
     }
 
-    .desc {
-      font-size: 13px;
-      color: #475569;
-      margin-top: 2px;
-      line-height: 1.35;
-    }
-
-    .puzzle-box {
-      background: #F1F5F9;
-      border: 1px solid #E2E8F0;
-      border-radius: 15px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .puzzle-hint {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1E3A5F;
-      margin-bottom: 8px;
-    }
-
-    .tiles {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .tile {
-      min-width: 40px;
-      height: 40px;
-      padding: 0 8px;
-      border-radius: 11px;
-      background: #FDFBF7;
-      border: 1.5px solid #CBD5E1;
-      box-shadow: 0 3px 0 #CBD5E1;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: #1E3A5F;
-      display: inline-grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .tile:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #CBD5E1;
-    }
-
-    .tile.active {
-      background: #F59E0B;
-      border-color: #D97706;
-      box-shadow: 0 3px 0 #B45309;
-      color: #FFFFFF;
-    }
-
-    .tile.done {
-      background: #10B981;
-      border-color: #059669;
-      box-shadow: 0 3px 0 #047857;
-      color: #FFFFFF;
-    }
-
-    .tile.static {
-      background: #E2E8F0;
-      box-shadow: none;
-      cursor: default;
-    }
-
-    .tile.blank {
-      border-style: dashed;
-      border-color: #10B981;
-      color: #10B981;
-      cursor: default;
-    }
-
-    .btn-download {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
+    .studio-subtitle {
+      font-size: 14px;
       font-weight: 600;
-      color: #FFFFFF;
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 2px 8px rgba(10, 28, 40, 0.38);
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    /* Game Cards */
+    .game-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 16px 38px rgba(11, 32, 46, 0.24);
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-green { background: #dff7ef; color: #0c755f; }
+    .tag-slate { background: #e8eff3; color: #365060; }
+    .tag-blue  { background: #e2eefc; color: #1f5c99; }
+    .tag-amber { background: #ffeed6; color: #b85d00; }
+
+    .game-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(13, 60, 72, 0.22);
+    }
+
+    .icon-wordsearch {
+      background: linear-gradient(145deg, #21b8c6, #0d7377);
+    }
+
+    .icon-numtile {
+      background: linear-gradient(145deg, #a7b844, #6c8a28);
+    }
+
+    .game-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .game-desc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Interactive Mini-Puzzle Box */
+    .mini-game-box {
+      background: #f1f6f8;
+      border: 1.5px solid #dce6ec;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .mini-game-box.amber-box {
+      background: #fdf4e7;
+      border-color: #f4dfc0;
+    }
+
+    .mini-prompt {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tile-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .letter-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #cbd8e0;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      box-shadow: 0 3px 0 #cbd8e0;
+      transition: all 0.16s ease;
     }
 
-    .btn-download:active {
-      transform: scale(0.98);
+    .letter-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cbd8e0;
     }
 
-    .btn-emerald {
-      background: linear-gradient(135deg, #10B981, #059669);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.36);
+    .letter-tile.solved {
+      background: linear-gradient(180deg, #ffe299 0%, #ffc44d 100%);
+      border-color: #f59e0b;
+      color: #6b3800;
+      box-shadow: 0 3px 0 #d97706, 0 0 14px rgba(255, 179, 43, 0.55);
     }
 
-    .btn-amber {
-      background: linear-gradient(135deg, #F59E0B, #D97706);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.36);
+    .letter-tile.wrong {
+      animation: shake 0.3s ease;
+      border-color: #ef4444;
+      background: #fee2e2;
     }
 
-    .btn-download::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      transform: skewX(-20deg);
-      animation: shine 3.2s infinite;
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
     }
 
-    @keyframes shine {
-      0%, 55% { left: -100%; }
-      100% { left: 150%; }
+    .math-static {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding: 0 2px;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #1E3A5F;
-      color: #FDFBF7;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
+    .math-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px dashed #d99b4e;
+      background: #fffaf0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #b85d00;
+      transition: all 0.2s ease;
+    }
+
+    .math-slot.filled {
+      border-style: solid;
+      border-color: #0f8a73;
+      background: #dff7ef;
+      color: #0a6b59;
+    }
+
+    .math-choice {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 2px solid #e2cbb0;
+      background: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      box-shadow: 0 3px 0 #dec3a3;
+      transition: all 0.16s ease;
+    }
+
+    .math-choice.selected-hint {
+      border: 2px dashed #f59e0b;
+      background: #fff9eb;
+      color: #9a5200;
+    }
+
+    .math-choice.solved {
+      background: #0f8a73;
+      border-color: #0a6b59;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #074d40;
+    }
+
+    /* Feature Highlight Strip */
+    .feature-strip {
+      background: #eef7f4;
+      border: 1px solid #cce8df;
+      color: #0d5c4d;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 10px;
       border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 50;
-      white-space: nowrap;
+      text-align: center;
+      margin-bottom: 13px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* CTA Buttons */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
+    .cta-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .cta-btn:active {
+      transform: translateY(2px);
+    }
+
+    .cta-teal {
+      background: linear-gradient(180deg, #1aa386 0%, #0d7a64 100%);
+      box-shadow: 0 5px 0 #085747, 0 10px 20px rgba(13, 122, 100, 0.28);
+    }
+
+    .cta-amber {
+      background: linear-gradient(180deg, #ffa024 0%, #eb7600 100%);
+      box-shadow: 0 5px 0 #b85800, 0 10px 20px rgba(235, 118, 0, 0.28);
+    }
+
+    /* Footer */
     .footer {
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #FFFFFF;
-      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.5);
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      text-align: center;
     }
   </style>
 </head>
-<body data-theme="mountain">
+<body class="theme-mountain">
 
-  <!-- Animated Scenic Background -->
-  <div class="scenic-bg" aria-hidden="true">
+  <!-- Scenic Illustrated Background -->
+  <div class="scenic-layer" aria-hidden="true">
     <div class="sun-orb"></div>
-    <div class="stars" id="stars"></div>
+    <span class="star-dot" style="top: 14%; left: 16%; width: 4px; height: 4px;"></span>
+    <span class="star-dot" style="top: 23%; left: 26%; width: 5px; height: 5px; animation-delay: 1.1s;"></span>
+    <span class="star-dot" style="top: 18%; left: 66%; width: 4px; height: 4px; animation-delay: 2.2s;"></span>
 
-    <div class="cloud" style="top:10%; width:110px; height:26px; animation-duration:44s;"></div>
-    <div class="cloud" style="top:19%; width:140px; height:32px; animation-duration:58s; animation-delay:-20s;"></div>
+    <svg class="mountains-svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <!-- Distant Mountain Ridge -->
+      <path fill="var(--hill-far)" d="M0,250 L180,140 L370,245 L580,130 L820,240 L1080,120 L1320,220 L1440,180 L1440,420 L0,420 Z" />
+      <!-- Midground Mountain Ridge -->
+      <path fill="var(--hill-mid)" d="M0,290 L240,195 L490,305 L760,185 L1030,295 L1280,175 L1440,245 L1440,420 L0,420 Z" />
+      <!-- Calm Lagoon Water Base -->
+      <rect x="0" y="325" width="1440" height="95" fill="var(--water-base)" />
+      <line x1="120" y1="355" x2="290" y2="355" stroke="rgba(255,255,255,0.16)" stroke-width="3" stroke-linecap="round" />
+      <line x1="1080" y1="372" x2="1270" y2="372" stroke="rgba(255,255,255,0.16)" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </div>
 
-    <div class="bird">
-      <svg viewBox="0 0 24 12" fill="none" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round">
-        <path d="M2 9 Q7 2 12 8 Q17 2 22 9" />
+  <main class="container">
+    <!-- Theme Selector Pill -->
+    <nav class="theme-bar" aria-label="Scenic Theme Selector">
+      <button class="theme-btn active" data-theme="theme-mountain" onclick="setTheme('theme-mountain', this)">⛰️ Mountain</button>
+      <button class="theme-btn" data-theme="theme-lagoon" onclick="setTheme('theme-lagoon', this)">🌴 Lagoon</button>
+      <button class="theme-btn" data-theme="theme-twilight" onclick="setTheme('theme-twilight', this)">🌙 Twilight</button>
+      <button class="theme-btn theme-icon-btn" data-theme="theme-sunset" onclick="setTheme('theme-sunset', this)" title="Sunset Theme">🌅</button>
+    </nav>
+
+    <!-- Studio Header -->
+    <div class="studio-badge">🎮 Indie Puzzle Studio</div>
+
+    <div class="studio-logo-box" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffffff">
+        <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/>
       </svg>
     </div>
 
-    <svg class="landscape" viewBox="0 0 800 440" preserveAspectRatio="none">
-      <path class="ridge-far" d="M0 220 L120 125 L250 205 L390 105 L530 195 L670 120 L800 195 L800 320 L0 320 Z" />
-      <path class="ridge-mid" d="M0 260 Q170 180 340 250 T660 225 L800 250 L800 340 L0 340 Z" />
-      <path class="ridge-near" d="M0 295 Q210 260 430 298 T800 285 L800 360 L0 360 Z" />
+    <h1 class="studio-title">Volis Games</h1>
+    <p class="studio-subtitle">Cozy &amp; Clever Offline Puzzles for Android ✨</p>
 
-      <g class="pines">
-        <g class="sway" transform="translate(80, 282)">
-          <polygon points="0,-40 -15,-10 15,-10" fill="#133836" />
-          <polygon points="0,-26 -19,4 19,4" fill="#133836" />
-        </g>
-        <g class="sway" transform="translate(710, 282)">
-          <polygon points="0,-42 -16,-10 16,-10" fill="#133836" />
-          <polygon points="0,-26 -20,5 20,5" fill="#133836" />
-        </g>
-      </g>
-
-      <g class="palms">
-        <g class="sway" transform="translate(88, 290)">
-          <path d="M0 0 Q-6 -25 -14 -44" stroke="#78350F" stroke-width="5" fill="none" stroke-linecap="round" />
-          <path d="M-14 -44 Q-32 -50 -40 -34 M-14 -44 Q-24 -64 -6 -60 M-14 -44 Q8 -62 14 -42" stroke="#065F46" stroke-width="4" fill="none" stroke-linecap="round" />
-        </g>
-        <g class="sway" transform="translate(705, 288)">
-          <path d="M0 0 Q6 -26 14 -45" stroke="#78350F" stroke-width="5" fill="none" stroke-linecap="round" />
-          <path d="M14 -45 Q32 -51 40 -35 M14 -45 Q24 -65 6 -61 M14 -45 Q-8 -63 -14 -43" stroke="#065F46" stroke-width="4" fill="none" stroke-linecap="round" />
-        </g>
-      </g>
-
-      <rect class="water-top" x="0" y="315" width="800" height="55" />
-      <rect class="water-bot" x="0" y="365" width="800" height="75" />
-    </svg>
-
-    <div class="mist"></div>
-    <div class="ripple" style="bottom:14%; left:18%; width:75px;"></div>
-    <div class="ripple" style="bottom:9%; left:54%; width:95px; animation-delay:-1.5s;"></div>
-    <div class="ripple" style="bottom:6%; left:28%; width:65px; animation-delay:-2.5s;"></div>
-    <div id="fireflies"></div>
-  </div>
-
-  <!-- Foreground Cards & Controls -->
-  <main class="main-container">
-    <div class="theme-switcher">
-      <button class="theme-btn active" data-theme-pick="mountain">🏔️ Mountain</button>
-      <button class="theme-btn" data-theme-pick="lagoon">🌴 Lagoon</button>
-      <button class="theme-btn" data-theme-pick="twilight">🌙 Twilight</button>
-      <button class="sound-btn" id="soundBtn" title="Sound">🔊</button>
-    </div>
-
-    <header class="header">
-      <div class="studio-badge">🎮 Indie Puzzle Studio</div>
-      <div class="logo-box">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <path d="M14 6a3 3 0 0 1 6 0v2h5a3 3 0 0 1 3 3v5h-2a3 3 0 0 0 0 6h2v5a3 3 0 0 1-3 3h-5v-2a3 3 0 0 0-6 0v2H9a3 3 0 0 1-3-3v-5h2a3 3 0 0 0 0-6H6v-5a3 3 0 0 1 3-3h5V6Z" fill="#10B981" stroke="#059669" stroke-width="1.5"/>
-        </svg>
+    <!-- Card 1: Word Search: Scenic Journey -->
+    <section class="game-card" aria-labelledby="ws-title">
+      <div class="tag-row">
+        <span class="pill-tag tag-green">⭐ Word &amp; Story</span>
+        <span class="pill-tag tag-slate">Free • Offline • 50 Languages</span>
+        <span class="pill-tag tag-blue">2–5 Players Online</span>
       </div>
-      <h1>Volis Games</h1>
-      <p class="subtitle">Cozy &amp; clever offline puzzles for Android ✨</p>
-    </header>
 
-    <!-- Game 1: Word Search: Scenic Journey -->
-    <section class="card">
-      <div class="card-header">
-        <div class="app-icon icon-emerald">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-            <path d="M6 22C10 14 16 10 26 10C21 15 19 19 22 23H6V22Z" fill="#FDFBF7"/>
-            <circle cx="22" cy="8" r="2.5" fill="#FDE68A"/>
+      <div class="game-header">
+        <div class="app-icon icon-wordsearch" aria-hidden="true">
+          <!-- Sea Turtle Emblem -->
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="#ffffff">
+            <ellipse cx="32" cy="33" rx="14" ry="17" />
+            <circle cx="32" cy="11" r="5.5" />
+            <path d="M18 25 C8 21, 5 29, 15 32 Z" />
+            <path d="M46 25 C56 21, 59 29, 49 32 Z" />
+            <path d="M21 45 C14 50, 17 55, 24 49 Z" />
+            <path d="M43 45 C50 50, 47 55, 40 49 Z" />
           </svg>
         </div>
         <div>
-          <div class="meta-row">
-            <span class="tag tag-emerald">Word &amp; Story</span>
-            <span class="tag tag-offline">Free • Offline</span>
-          </div>
-          <h2>Word Search: Scenic Journey</h2>
-          <p class="desc">Find hidden words &amp; unlock illustrated comic chapters</p>
+          <h2 id="ws-title" class="game-title">Word Search: Scenic Journey</h2>
+          <p class="game-desc">Find hidden words &amp; unlock illustrated comic chapters across 6 animated worlds</p>
         </div>
       </div>
 
-      <div class="puzzle-box">
-        <div class="puzzle-hint" id="wordHint">🔍 Tap letters in order to spell <strong>CALM</strong></div>
-        <div class="tiles" id="wordRow">
-          <button class="tile" data-char="L">L</button>
-          <button class="tile" data-char="C">C</button>
-          <button class="tile" data-char="M">M</button>
-          <button class="tile" data-char="A">A</button>
+      <!-- Interactive Mini Word Puzzle -->
+      <div class="mini-game-box">
+        <div class="mini-prompt" id="ws-prompt">🔍 Tap letters in order to spell <strong>CALM</strong></div>
+        <div class="tile-row" id="ws-tiles">
+          <button class="letter-tile" data-letter="C" onclick="tapLetter(this)">C</button>
+          <button class="letter-tile" data-letter="A" onclick="tapLetter(this)">A</button>
+          <button class="letter-tile" data-letter="L" onclick="tapLetter(this)">L</button>
+          <button class="letter-tile" data-letter="M" onclick="tapLetter(this)">M</button>
         </div>
       </div>
 
-      <a
-        class="btn-download btn-emerald store-link"
-        data-pkg="com.aistudio.wordsearchexplorer.gqtmxc"
-        href="https://play.google.com/store/apps/details?id=com.aistudio.wordsearchexplorer.gqtmxc"
-        target="_top"
-        rel="noopener"
-      >
+      <div class="feature-strip">🏆 50 Languages • Play with Friends • Comic Rewards</div>
+
+      <a class="cta-btn cta-teal" href="https://play.google.com/store/apps/details?id=com.aistudio.wordsearchexplorer.gqtmxc" target="_blank" rel="noopener">
         ▶ Install Free on Google Play
       </a>
     </section>
 
-    <!-- Game 2: Num Tile: Math Cross -->
-    <section class="card">
-      <div class="card-header">
-        <div class="app-icon icon-amber">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
-            <rect x="5" y="5" width="9" height="9" rx="2" fill="#FDFBF7"/>
-            <rect x="18" y="5" width="9" height="9" rx="2" fill="#FEF3C7"/>
-            <rect x="5" y="18" width="9" height="9" rx="2" fill="#FEF3C7"/>
-            <rect x="18" y="18" width="9" height="9" rx="2" fill="#FDFBF7"/>
-            <text x="9.5" y="12" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">1</text>
-            <text x="22.5" y="12" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">2</text>
-            <text x="9.5" y="25" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">3</text>
-            <text x="22.5" y="25" text-anchor="middle" fill="#1E3A5F" font-family="Fredoka" font-size="7" font-weight="700">4</text>
+    <!-- Card 2: Num Tile: Math Cross -->
+    <section class="game-card" aria-labelledby="nt-title">
+      <div class="tag-row">
+        <span class="pill-tag tag-amber">🧠 Brain &amp; Logic</span>
+        <span class="pill-tag tag-amber">Free • Offline • Daily Brain Training</span>
+      </div>
+
+      <div class="game-header">
+        <div class="app-icon icon-numtile" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+            <rect x="6" y="6" width="15" height="15" rx="3.5" fill="#fff9eb" />
+            <rect x="27" y="6" width="15" height="15" rx="3.5" fill="#fff9eb" />
+            <rect x="6" y="27" width="15" height="15" rx="3.5" fill="#fff9eb" />
+            <rect x="27" y="27" width="15" height="15" rx="3.5" fill="#ffe099" />
+            <text x="13.5" y="17" text-anchor="middle" fill="#4f661c" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">1</text>
+            <text x="34.5" y="17" text-anchor="middle" fill="#4f661c" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">2</text>
+            <text x="13.5" y="38" text-anchor="middle" fill="#4f661c" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">3</text>
+            <text x="34.5" y="38" text-anchor="middle" fill="#b85d00" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">4</text>
           </svg>
         </div>
         <div>
-          <div class="meta-row">
-            <span class="tag tag-amber">Brain &amp; Logic</span>
-            <span class="tag tag-offline">Free • Offline</span>
-          </div>
-          <h2>Num Tile: Math Cross</h2>
-          <p class="desc">Relaxing number crosswords to sharpen your mind</p>
+          <h2 id="nt-title" class="game-title">Num Tile: Math Cross</h2>
+          <p class="game-desc">Relaxing number crosswords to sharpen your mind daily</p>
         </div>
       </div>
 
-      <div class="puzzle-box">
-        <div class="puzzle-hint" id="numHint">🧩 Tap the missing tile to solve</div>
-        <div class="tiles">
-          <span class="tile static">4 +</span>
-          <span class="tile blank" id="numSlot">?</span>
-          <span class="tile static">= 9</span>
-          <button class="tile" data-val="3">3</button>
-          <button class="tile" data-val="5">5</button>
-          <button class="tile" data-val="7">7</button>
+      <!-- Interactive Mini Math Puzzle -->
+      <div class="mini-game-box amber-box">
+        <div class="mini-prompt" id="math-prompt">🧩 Tap the missing tile to solve:</div>
+        <div class="tile-row">
+          <span class="math-static">4 +</span>
+          <span class="math-slot" id="math-slot">?</span>
+          <span class="math-static">= 9</span>
+          <button class="math-choice" onclick="tapMath(this, 3)">3</button>
+          <button class="math-choice selected-hint" onclick="tapMath(this, 5)">5</button>
+          <button class="math-choice" onclick="tapMath(this, 7)">7</button>
         </div>
       </div>
 
-      <a
-        class="btn-download btn-amber store-link"
-        data-pkg="com.volis.numtile.mathcross"
-        href="https://play.google.com/store/apps/details?id=com.volis.numtile.mathcross"
-        target="_top"
-        rel="noopener"
-      >
+      <a class="cta-btn cta-amber" href="https://play.google.com/store/apps/details?id=com.volis.numtile.mathcross" target="_blank" rel="noopener">
         ▶ Install Free on Google Play
       </a>
     </section>
 
-    <p class="footer">Made with 💜 by Volis Games</p>
+    <footer class="footer">
+      Made with ❤️ by Volis Games • volisgames.github.io
+    </footer>
   </main>
 
-  <div class="toast" id="toast">Opening Google Play Store… 🎮</div>
-
   <script>
-    // Direct Google Play Store opener (works in Chrome & Instagram in-app browser)
-    const toast = document.getElementById("toast");
-    document.querySelectorAll(".store-link").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        const pkg = link.dataset.pkg;
-        const webUrl = "https://play.google.com/store/apps/details?id=" + pkg;
-        const isAndroid = /Android/i.test(navigator.userAgent);
-
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2500);
-
-        if (isAndroid) {
-          e.preventDefault();
-          // Launch native Play Store app directly on Android, fallback to web URL
-          window.location.href = "market://details?id=" + pkg;
-          setTimeout(() => {
-            window.location.href = webUrl;
-          }, 700);
-        }
-      });
-    });
-
-    // Gentle chime audio
-    let muted = false;
-    let ctx = null;
-    function chime(freq) {
-      if (muted) return;
-      try {
-        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (ctx.state === "suspended") ctx.resume();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.type = "sine";
-        o.frequency.value = freq;
-        g.gain.setValueAtTime(0.12, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-        o.connect(g);
-        g.connect(ctx.destination);
-        o.start();
-        o.stop(ctx.currentTime + 0.22);
-      } catch (e) {}
+    // Theme Switcher
+    function setTheme(themeClass, btn) {
+      document.body.className = themeClass;
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
-
-    document.getElementById("soundBtn").onclick = function () {
-      muted = !muted;
-      this.textContent = muted ? "🔇" : "🔊";
-      if (!muted) chime(659);
-    };
-
-    // Stars & fireflies
-    const starsEl = document.getElementById("stars");
-    for (let i = 0; i < 24; i++) {
-      const s = document.createElement("div");
-      s.className = "star";
-      s.style.left = (Math.random() * 100) + "%";
-      s.style.top = (Math.random() * 90) + "%";
-      s.style.animationDelay = (-Math.random() * 2.5) + "s";
-      starsEl.appendChild(s);
-    }
-
-    const fliesEl = document.getElementById("fireflies");
-    for (let i = 0; i < 14; i++) {
-      const f = document.createElement("div");
-      f.className = "firefly";
-      f.style.left = (10 + Math.random() * 80) + "%";
-      f.style.top = (25 + Math.random() * 60) + "%";
-      f.style.animationDelay = (-Math.random() * 6) + "s";
-      fliesEl.appendChild(f);
-    }
-
-    // Theme switcher
-    document.querySelectorAll("[data-theme-pick]").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.body.setAttribute("data-theme", btn.dataset.themePick);
-        chime(587);
-      };
-    });
 
     // Mini Word Puzzle ("CALM")
-    const word = "CALM";
-    const scale = [523, 587, 659, 784];
-    let picked = [];
-    document.querySelectorAll("#wordRow .tile").forEach(btn => {
-      btn.onclick = () => {
-        if (btn.classList.contains("done")) return;
-        if (btn.dataset.char === word[picked.length]) {
-          chime(scale[picked.length]);
-          btn.classList.add("active");
-          picked.push(btn);
-          if (picked.length === word.length) {
-            picked.forEach(t => { t.classList.remove("active"); t.classList.add("done"); });
-            document.getElementById("wordHint").innerHTML = "✨ Solved <strong>CALM</strong>! Ready for 500+ scenic levels?";
-          }
-        } else {
-          chime(260);
-          picked.forEach(t => t.classList.remove("active"));
-          picked = [];
-          document.getElementById("wordHint").innerHTML = "🔍 Tap in order: <strong>C → A → L → M</strong>";
-        }
-      };
-    });
+    const targetWord = ['C', 'A', 'L', 'M'];
+    let currentIdx = 0;
 
-    // Mini Num Puzzle ("4 + 5 = 9")
-    document.querySelectorAll("[data-val]").forEach(btn => {
-      btn.onclick = () => {
-        if (btn.dataset.val === "5") {
-          chime(659);
-          setTimeout(() => chime(784), 110);
-          const slot = document.getElementById("numSlot");
-          slot.textContent = "5";
-          slot.classList.add("done");
-          btn.classList.add("done");
-          document.getElementById("numHint").innerHTML = "🎉 <strong>4 + 5 = 9!</strong> Sharp mind!";
-        } else {
-          chime(260);
-          document.getElementById("numHint").innerHTML = "💡 Try again — what plus 4 equals 9?";
+    function tapLetter(btn) {
+      const letter = btn.getAttribute('data-letter');
+      if (btn.classList.contains('solved')) return;
+
+      if (letter === targetWord[currentIdx]) {
+        btn.classList.add('solved');
+       currentIdx++;
+        if (currentIdx === targetWord.length) {
+          document.getElementById('ws-prompt').innerHTML = '🎉 <strong>CALM</strong> solved! Ready for 150 scenic levels?';
         }
-      };
-    });
+      } else {
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 320);
+      }
+    }
+
+    // Mini Math Cross Puzzle ("4 + 5 = 9")
+    function tapMath(btn, value) {
+      const slot = document.getElementById('math-slot');
+      const prompt = document.getElementById('math-prompt');
+      if (value === 5) {
+        slot.textContent = '5';
+        slot.classList.add('filled');
+        btn.classList.remove('selected-hint');
+        btn.classList.add('solved');
+        prompt.innerHTML = '✨ Correct! <strong>4 + 5 = 9</strong>';
+      } else {
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 320);
+      }
+    }
   </script>
 </body>
 </html>
-
-    
